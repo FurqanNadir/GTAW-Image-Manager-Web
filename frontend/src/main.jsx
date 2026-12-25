@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from "react";
 import { createRoot } from "react-dom/client";
+import { DiscordLogo, UploadSimple, LinkSimple, ShieldCheck, Check, GithubLogo, CaretRight, Cursor, HardDrives, LockSimple } from "@phosphor-icons/react";
 import "./styles.css";
 
 const DISCORD_CLIENT_ID = import.meta.env.VITE_DISCORD_CLIENT_ID || "";
@@ -10,25 +11,13 @@ const serverInstallUrl = DISCORD_CLIENT_ID
   : "https://discord.com/developers/applications";
 
 function Icon({ name, size = 20 }) {
-  const paths = {
-    discord: <><path d="M7 6.5a14 14 0 0 1 10 0c1.5 2.2 2.2 5 2 8.5-1.8 1.4-3.6 2.2-5.4 2.7l-1.1-1.5M7 6.5C5.5 8.7 4.8 11.5 5 15c1.8 1.4 3.6 2.2 5.4 2.7l1.1-1.5M8.5 13.5c2.1 1 4.9 1 7 0M9 10.5h.01M15 10.5h.01"/></>,
-    upload: <><path d="M12 16V4"/><path d="m7 9 5-5 5 5"/><path d="M5 20h14"/></>,
-    link: <><path d="M10 13a5 5 0 0 0 7.1.1l2-2a5 5 0 0 0-7.1-7.1l-1.1 1.1"/><path d="M14 11a5 5 0 0 0-7.1-.1l-2 2a5 5 0 0 0 7.1 7.1l1.1-1.1"/></>,
-    shield: <path d="M12 3 20 6v5c0 5-3.2 8.4-8 10-4.8-1.6-8-5-8-10V6z"/>,
-    check: <><path d="m5 12 4 4L19 6"/></>,
-    github: <><path d="M9 19c-4 1.3-4-2-5.5-2.5M14.5 21v-2.9a2.6 2.6 0 0 0-.7-2c2.4-.3 4.8-1.2 4.8-5.4a4.2 4.2 0 0 0-1.1-2.9 3.9 3.9 0 0 0-.1-2.9s-.9-.3-3 1.1a10 10 0 0 0-5.4 0c-2.1-1.4-3-1.1-3-1.1a3.9 3.9 0 0 0-.1 2.9 4.2 4.2 0 0 0-1.1 2.9c0 4.2 2.4 5.1 4.8 5.4a2.9 2.9 0 0 0-.8 2v2.9"/></>,
-    chevron: <path d="m9 18 6-6-6-6"/>,
-    cursor: <><path d="m5 3 5.8 15.7 2.2-6 6-2.2L5 3Z"/><path d="m13 13 4 4"/></>,
-    server: <><rect x="4" y="4" width="16" height="6" rx="2"/><rect x="4" y="14" width="16" height="6" rx="2"/><path d="M8 7h.01M8 17h.01"/></>,
-    lock: <><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></>
+  const icons = {
+    discord: DiscordLogo, upload: UploadSimple, link: LinkSimple,
+    shield: ShieldCheck, check: Check, github: GithubLogo,
+    chevron: CaretRight, cursor: Cursor, server: HardDrives, lock: LockSimple
   };
-
-  return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor"
-      strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      {paths[name]}
-    </svg>
-  );
+  const Glyph = icons[name] || Check;
+  return <Glyph size={size} weight="regular" aria-hidden="true" />;
 }
 
 function RevealOnScroll({ children, className = "" }) {
