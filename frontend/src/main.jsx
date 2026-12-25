@@ -115,10 +115,10 @@ function App() {
       <main id="top">
         <section className="hero">
           <div className="hero-copy-column">
-            <div className="eyebrow reveal"><span className="eyebrow-mark"/> A SMALL TOOL FOR YOUR GTAW WORKFLOW</div>
-            <h1 className="reveal delay-1">Screenshots,<br/><em>sorted.</em></h1>
+            <div className="eyebrow reveal"><span className="eyebrow-mark"/> MADE FOR THE GTAW COMMUNITY</div>
+            <h1 className="reveal delay-1">Your screenshots.<br/><em>Forum ready.</em></h1>
             <p className="hero-copy reveal delay-2">
-              Get your GTAW screenshots ready for the forums without leaving Discord. Post, get an approval, and receive hosted links with BBCode in your private thread.
+              Send a screenshot in Discord. Once it is approved, your hosted image links and ready-to-paste BBCode come straight back to your private thread.
             </p>
             <div className="hero-actions reveal delay-3">
               <a className="button button-primary large" href={serverInstallUrl} target="_blank" rel="noreferrer">
@@ -157,8 +157,8 @@ function App() {
         <RevealOnScroll><section id="how" className="how section lazy-section">
           <div className="section-heading">
             <div className="eyebrow">HOW IT WORKS</div>
-            <h2>From screenshot to forum link in seconds.</h2>
-            <p>The Discord app is the workflow. The website is only the front door.</p>
+            <h2>A simple route from game to forum.</h2>
+            <p>No extra upload site. Just a few steps in the Discord server you already use.</p>
           </div>
 
           <div className="steps">
@@ -188,7 +188,7 @@ function App() {
         <RevealOnScroll><section id="features" className="features section lazy-section">
           <div className="section-heading">
             <div className="eyebrow">MADE FOR THE FLOW</div>
-            <h2>Everything happens where your screenshots already live.</h2>
+            <h2>The useful bits, without the busywork.</h2>
           </div>
 
           <div className="feature-grid">
@@ -229,8 +229,8 @@ function App() {
           <div className="demo-panel">
             <div className="demo-copy">
               <div className="eyebrow">THE DISCORD FLOW</div>
-              <h2>Approve. Upload. Paste.</h2>
-              <p>One message starts the process. The result appears in your private upload thread.</p>
+              <h2>A cleaner way to share your shots.</h2>
+              <p>Your approved screenshots come back as hosted links and forum-ready BBCode.</p>
               <button className="command-row" onClick={copyText}>
                 <span>Right-click → Apps → Approve Screenshot</span>
                 <b>{copied ? "Copied!" : "Copy"}</b>
@@ -273,7 +273,7 @@ function App() {
         <RevealOnScroll><section id="faq" className="faq section lazy-section">
           <div className="section-heading">
             <div className="eyebrow">FAQ</div>
-            <h2>Everything you need to know.</h2>
+            <h2>A few things worth knowing.</h2>
           </div>
 
           <div className="faq-list">
