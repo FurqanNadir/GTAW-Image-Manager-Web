@@ -68,10 +68,11 @@ function RevealOnScroll({ children, className = "" }) {
 function App() {
   const [copied, setCopied] = useState(false);
   const [faq, setFaq] = useState(0);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const copyText = async () => {
     try {
-      await navigator.clipboard.writeText("Right-click the screenshot → Apps → Approve Screenshot");
+      await navigator.clipboard.writeText("Right-click → Apps → Approve Screenshot");
       setCopied(true);
       window.setTimeout(() => setCopied(false), 1500);
     } catch {}
@@ -94,19 +95,18 @@ function App() {
       <header className="nav">
         <a className="brand" href="#top" aria-label="GTAW Image Manager home">
           <span className="brand-mark">G</span>
-          <span>
-            <strong>GTAW Image Manager</strong>
-            <small>Discord-first screenshot hosting</small>
-          </span>
+          <span><strong>GTAW Image Manager</strong><small>Screenshot tools for the community</small></span>
         </a>
-
-        <nav className="nav-links" aria-label="Main navigation">
-          <a href="#how">How it works</a>
-          <a href="#features">Features</a>
-          <a href="#faq">FAQ</a>
+        <button className="menu-toggle" type="button" aria-label="Toggle navigation"
+          aria-expanded={mobileMenuOpen} onClick={() => setMobileMenuOpen(!mobileMenuOpen)}>
+          <span/><span/>
+        </button>
+        <nav className={`nav-links ${mobileMenuOpen ? "is-open" : ""}`} aria-label="Main navigation">
+          <a href="#how" onClick={() => setMobileMenuOpen(false)}>How it works</a>
+          <a href="#features" onClick={() => setMobileMenuOpen(false)}>Features</a>
+          <a href="#faq" onClick={() => setMobileMenuOpen(false)}>FAQ</a>
           <a href={GITHUB_URL} target="_blank" rel="noreferrer"><Icon name="github" size={16}/> GitHub</a>
         </nav>
-
         <a className="button button-primary nav-cta" href={serverInstallUrl} target="_blank" rel="noreferrer">
           <Icon name="discord" size={17}/> Add to Discord
         </a>
@@ -114,48 +114,46 @@ function App() {
 
       <main id="top">
         <section className="hero">
-          <div className="hero-glow" />
-          <div className="eyebrow reveal">BUILT FOR GTAW</div>
-          <h1 className="reveal delay-1">Your screenshots.<br/><span>Handled entirely in Discord.</span></h1>
-          <p className="hero-copy reveal delay-2">
-            Post a GTAW screenshot, let an authorized approver approve it, and get hosted image links plus forum-ready BBCode in your private Discord thread. No upload dashboard. No tab switching.
-          </p>
-
-          <div className="hero-actions reveal delay-3">
-            <a className="button button-primary large" href={serverInstallUrl} target="_blank" rel="noreferrer">
-              <Icon name="discord" size={19}/> Add to Server
-            </a>
-            <a className="button button-secondary large" href="#how">
-              See how it works <Icon name="chevron" size={16}/>
-            </a>
-          </div>
-
-          <div className="trust-row reveal delay-4">
-            <span><Icon name="lock" size={15}/> Server-side credentials</span>
-            <span><Icon name="link" size={15}/> Direct links + BBCode</span>
-            <span><Icon name="check" size={15}/> PNG · JPG · WebP · GIF</span>
-            <span><Icon name="server" size={15}/> Server-specific setup</span>
-          </div>
-
-          <div className="hero-preview reveal delay-4" aria-label="Discord approval preview">
-            <div className="preview-topbar">
-              <span className="dot" /><span className="dot" /><span className="dot" />
-              <span className="preview-label"># screenshots</span>
+          <div className="hero-copy-column">
+            <div className="eyebrow reveal"><span className="eyebrow-mark"/> A SMALL TOOL FOR YOUR GTAW WORKFLOW</div>
+            <h1 className="reveal delay-1">Screenshots,<br/><em>sorted.</em></h1>
+            <p className="hero-copy reveal delay-2">
+              Get your GTAW screenshots ready for the forums without leaving Discord. Post, get an approval, and receive hosted links with BBCode in your private thread.
+            </p>
+            <div className="hero-actions reveal delay-3">
+              <a className="button button-primary large" href={serverInstallUrl} target="_blank" rel="noreferrer">
+                <Icon name="discord" size={18}/> Add to Discord
+              </a>
+              <a className="button button-secondary large" href="#how">See how it works <Icon name="chevron" size={16}/></a>
             </div>
-            <div className="preview-message">
-              <div className="preview-avatar">B</div>
-              <div className="preview-content">
-                <div className="preview-name">Bucksmon <span>CODE</span></div>
-                <div className="preview-image">
-                  <div className="image-sheen" />
-                  <span>GTAW screenshot</span>
+            <div className="hero-meta reveal delay-4">
+              <span><Icon name="check" size={15}/> No separate upload site</span>
+              <span><Icon name="lock" size={15}/> Private result thread</span>
+            </div>
+          </div>
+          <div className="hero-visual reveal delay-3" aria-label="Illustration of a Discord screenshot approval flow">
+            <div className="visual-caption"><span className="visual-dot"/> THE WORKFLOW, IN DISCORD</div>
+            <div className="discord-window">
+              <div className="discord-window-bar"><span/><span/><span/><b># screenshots</b></div>
+              <div className="discord-window-body">
+                <span className="discord-avatar">B</span>
+                <div className="discord-message">
+                  <div className="discord-username">Bucksmon <small>MEMBER</small><time>Today at 14:32</time></div>
+                  <div className="game-shot">
+                    <div className="shot-sky"/><div className="shot-sun"/><div className="shot-city"/><div className="shot-road"/>
+                    <span className="shot-label">GTAW · SCREENSHOT</span>
+                  </div>
+                  <div className="interaction-menu">
+                    <span className="interaction-cursor"><Icon name="cursor" size={15}/></span>
+                    <span><b>Apps</b><small>Approve Screenshot</small></span>
+                    <Icon name="chevron" size={15}/>
+                  </div>
                 </div>
-                <div className="approval-chip"><Icon name="cursor" size={14}/> Apps → Approve Screenshot</div>
               </div>
             </div>
+            <div className="visual-note"><span>✓</span><div><b>Approved</b><small>Links sent privately</small></div></div>
           </div>
         </section>
-
         <RevealOnScroll><section id="how" className="how section lazy-section">
           <div className="section-heading">
             <div className="eyebrow">HOW IT WORKS</div>
@@ -166,25 +164,25 @@ function App() {
           <div className="steps">
             <article className="step scroll-card">
               <div className="step-number">01</div>
-              <div className="step-icon"><Icon name="discord" size={23}/></div>
-              <h3>Post your screenshot</h3>
-              <p>Run <code>/setup</code> once, choose the server's approval channel and approver role, then post your PNG, JPEG, WebP or GIF.</p>
+              <div className="step-icon"><Icon name="discord" size={22}/></div>
+              <span className="step-caption">SET UP ONCE</span>
+              <h3>Choose your channel</h3>
+              <p>A member with <strong>Manage Server</strong> runs <code>/setup</code> and selects one screenshot channel and one approver role.</p>
             </article>
-
             <article className="step featured-step scroll-card">
               <div className="step-number">02</div>
-              <div className="step-icon"><Icon name="cursor" size={23}/></div>
-              <h3>Approve the message</h3>
-              <p>An authorized approver right-clicks the screenshot and selects <strong>Apps → Approve Screenshot</strong>. No reaction trigger or dashboard required.</p>
+              <div className="step-icon"><Icon name="cursor" size={22}/></div>
+              <span className="step-caption">WHEN YOU'RE READY</span>
+              <h3>Approve the screenshot</h3>
+              <p>An authorized approver right-clicks the image and chooses <strong>Apps → Approve Screenshot</strong>.</p>
             </article>
-
             <article className="step scroll-card">
               <div className="step-number">03</div>
-              <div className="step-icon"><Icon name="link" size={23}/></div>
-              <h3>Get the links</h3>
-              <p>The bot uploads the image, reuses the uploader's private thread and posts direct URLs plus grouped BBCode for each host.</p>
-            </article>
-          </div>
+              <div className="step-icon"><Icon name="link" size={22}/></div>
+              <span className="step-caption">BACK IN YOUR THREAD</span>
+              <h3>Copy, post, done</h3>
+              <p>Hosted image URLs and grouped BBCode arrive in the uploader's private Discord thread, ready for the forum.</p>
+            </article>          </div>
         </section></RevealOnScroll>
 
         <RevealOnScroll><section id="features" className="features section lazy-section">
