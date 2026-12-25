@@ -154,6 +154,52 @@ function App() {
             <div className="visual-note"><span>✓</span><div><b>Approved</b><small>Links sent privately</small></div></div>
           </div>
         </section>
+        <section className="product-showcase" aria-label="Product preview">
+          <div className="showcase-heading">
+            <div className="showcase-eyebrow"><span/> THE WORKFLOW</div>
+            <h2>Screenshot sharing,<br/><strong>without the extra steps.</strong></h2>
+            <p>One place to submit. A clear approval step. Your links, ready when you need them.</p>
+          </div>
+          <div className="showcase-stage">
+            <div className="showcase-side showcase-side-left" aria-hidden="true">
+              <div className="side-top"><i/><i/><i/></div>
+              <div className="side-line short"/><div className="side-line"/><div className="side-line medium"/>
+              <div className="side-toggle"><span/> Active</div>
+              <div className="side-panel"><small>APPROVAL CHANNEL</small><b># screenshots</b><small>APPROVER ROLE</small><b>@Screenshot Team</b></div>
+            </div>
+            <div className="showcase-browser">
+              <div className="browser-chrome"><div className="browser-lights"><i/><i/><i/></div><div className="browser-address"><span/> discord.com/channels/your-server</div><div className="browser-actions">↗　＋　▢</div></div>
+              <div className="mock-dashboard">
+                <aside className="mock-sidebar">
+                  <div className="mock-brand"><span>G</span> GTAW <small>IMAGE MANAGER</small></div>
+                  <div className="mock-server">◈　 Your server　⌄</div>
+                  <small className="mock-label">SERVER</small>
+                  <div className="mock-nav active">▣　 Overview</div>
+                  <div className="mock-nav">♧　 Screenshot queue</div>
+                  <div className="mock-nav">⚙　 Configuration</div>
+                  <small className="mock-label">COMMUNITY</small>
+                  <div className="mock-nav">♙　 Approver roles</div>
+                  <div className="mock-nav">↗　 Help & commands</div>
+                  <div className="mock-sidebar-foot"><span>B</span><div><b>Bucksmon</b><small>Server admin</small></div></div>
+                </aside>
+                <div className="mock-content">
+                  <div className="mock-content-head"><div><small>SERVER SETTINGS / OVERVIEW</small><h3>Screenshot approvals</h3></div><span className="mock-live"><i/> CONFIGURED</span></div>
+                  <p className="mock-intro">Your server is ready to receive and process screenshots.</p>
+                  <div className="mock-stats"><div><small>APPROVAL CHANNEL</small><b># screenshots</b><em>Connected</em></div><div><small>APPROVER ROLE</small><b>Screenshot Team</b><em>1 role selected</em></div></div>
+                  <div className="mock-queue-head"><b>Latest activity</b><span>View all　↗</span></div>
+                  <div className="mock-activity"><span className="mock-file">▧</span><div><b>Screenshot approved</b><small>Submitted by Bucksmon · just now</small></div><em>Complete</em></div>
+                  <div className="mock-activity"><span className="mock-file">▧</span><div><b>Links delivered privately</b><small>Cloudinary + ImgBB · just now</small></div><em>Delivered</em></div>
+                  <div className="mock-command"><span>⌘</span><div><b>Quick action</b><small>Right-click an image → Apps → Approve Screenshot</small></div><span className="mock-arrow">↗</span></div>
+                </div>
+              </div>
+            </div>
+            <div className="showcase-side showcase-side-right" aria-hidden="true">
+              <div className="side-top"><i/><i/><i/></div>
+              <div className="side-editor"><small>DELIVERY PREVIEW</small><b>Private result thread</b><div className="side-code">[img] hosted-image.png [/img]</div><div className="side-code">Direct image URL　↗</div><div className="side-success">✓　Upload complete</div></div>
+            </div>
+          </div>
+          <div className="showcase-foot"><span><i/> BUILT AROUND YOUR DISCORD SERVER</span><span>NO SEPARATE UPLOAD DASHBOARD REQUIRED</span></div>
+        </section>
         <RevealOnScroll><section id="how" className="how section lazy-section">
           <div className="section-heading">
             <div className="eyebrow">HOW IT WORKS</div>
