@@ -23,7 +23,7 @@ This repo is built with Vite and deployed to GitHub Pages using GitHub Actions.
 
 Project Pages URL:
 
-`https://bucksmon.github.io/GTAW-Image-Manager-Web/`
+`https://FurqanNadir.github.io/GTAW-Image-Manager-Web/`
 
 ## Development
 
