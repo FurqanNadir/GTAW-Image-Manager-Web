@@ -245,3 +245,37 @@ body,button,input{font-family:"Instrument Sans",sans-serif}
 .mock-live{border-radius:3px}
 .status-pill{border-radius:3px}
 @media(max-width:650px){.button{min-height:40px}.nav-cta{min-height:34px;padding:8px 10px}.large{min-height:43px;padding:11px 10px}}
+
+/* Consistent dark-theme interaction states */
+.command-row {
+  border: 1px solid #403c4a;
+  background: #24222b;
+  color: #e1dced;
+  transition: background .18s ease, border-color .18s ease, color .18s ease, transform .18s ease, box-shadow .18s ease;
+}
+.command-row:hover {
+  background: #2b2933;
+  border-color: #8e7de2;
+  color: #f4f1ff;
+  transform: translateY(-1px);
+  box-shadow: 0 5px 16px rgba(0,0,0,.18);
+}
+.command-row:hover b {
+  background: #463d60;
+  color: #e4ddff;
+}
+.command-row:active {
+  transform: translateY(0);
+  box-shadow: none;
+}
+.command-row:focus-visible {
+  outline: 2px solid #b9adff;
+  outline-offset: 3px;
+}
+.menu-toggle {
+  transition: background .18s ease, border-color .18s ease;
+}
+.menu-toggle:hover {
+  background: #24222b;
+  border-color: #8e7de2;
+}
