@@ -3,7 +3,7 @@ import { createRoot } from "react-dom/client";
 import {
   ArrowUpRight, Check, ChevronDown, ChevronRight, Copy, Database, DiscordLogo,
   GithubLogo, HardDrives, Image as ImageIcon, InstagramLogo, LinkSimple,
-  LockKey, MagnifyingGlass, Menu, ShieldCheck, Sparkle, UploadSimple, X,
+  LockKey, MagnifyingGlass, List, ShieldCheck, Sparkle, UploadSimple, X,
   ClockCounterClockwise, Trash, Users, ChartLineUp, Cloud
 } from "@phosphor-icons/react";
 import "./styles.css";
@@ -87,7 +87,7 @@ function App() {
           :<a className="button button-quiet" href={API+"/api/auth/login"}>Admin sign in <ArrowUpRight size={15}/></a>}
         <a className="button button-primary" href={installUrl} target="_blank" rel="noreferrer"><DiscordLogo size={17}/> Add to Discord</a>
       </div>
-      <button className="mobile-menu" onClick={()=>setMenu(!menu)} aria-label="Toggle menu">{menu?<X/>:<Menu/>}</button>
+      <button className="mobile-menu" onClick={()=>setMenu(!menu)} aria-label="Toggle menu">{menu?<X/>:<List/>}</button>
     </header>
 
     <main id="home">
