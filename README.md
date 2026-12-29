@@ -1,45 +1,36 @@
 # g.frame — GTAW Image Manager
 
-Public product and install page for a Discord image-hosting utility.
+A small Discord utility: post an image in the configured channel and receive hosted links in your DMs.
 
 ## Workflow
+- A server manager runs `/setup` and chooses one text channel.
+- PNG, JPEG, WebP and GIF attachments are uploaded automatically.
+- Users receive direct image URLs and BBCode in a private DM.
+- `/disable` turns off image processing for that server.
 
-1. Add the bot to a Discord server.
-2. A member with **Manage Server** runs `/setup` and selects one text channel.
-3. Members post image attachments in that channel.
-4. PNG, JPEG, WebP and GIF files are sent to Cloudinary and ImgBB.
-5. The uploader receives hosted URLs and BBCode by DM.
+No approval roles, review queue, context-menu action or upload threads.
 
-No approvals, role selection, thread creation or public link replies.
+## Private admin dashboard
+The homepage includes an admin panel. Sign in with Discord OAuth. The API checks the Discord ID against `ADMIN_DISCORD_USER_IDS` before returning system-wide totals or allowing image deletion.
 
-## Admin dashboard
+The dashboard shows total image count, tracked original file size, unique uploaders, provider link counts and searchable upload history.
 
-The public homepage contains a private admin section. Sign-in uses Discord OAuth; only IDs listed in the backend `ADMIN_DISCORD_USER_IDS` can access global metrics and image deletion. Provider delete tokens remain server-side.
+## GitHub Pages
+URL: `https://furqannadir.github.io/GTAW-Image-Manager-Web/`
 
-## Deploy
-
-This repository is built with Vite and deployed to GitHub Pages.
-
-Project URL: `https://furqannadir.github.io/GTAW-Image-Manager-Web/`
-
-Build configuration:
+Build variables:
+- `VITE_API_URL` — API base URL (without trailing slash).
 - `VITE_DISCORD_CLIENT_ID` — Discord application ID.
-- `VITE_API_URL` — deployed backend base URL (no trailing slash).
 
-Backend OAuth must redirect to:
-`https://YOUR-BACKEND.vercel.app/api/auth/callback`
+## Backend OAuth
+Configure the Discord OAuth redirect URI as:
+`https://gtaw-image-manager-backend.vercel.app/api/auth/callback`
 
-Backend `FRONTEND_URL` must be:
-`https://furqannadir.github.io/GTAW-Image-Manager-Web/`
-
-The API must allow credentialed CORS from the exact GitHub Pages origin. Because the dashboard uses an HttpOnly session cookie across the API and GitHub Pages domains, configure the browser cookie as Secure + SameSite=None and ensure the API responds with Access-Control-Allow-Credentials.
+Set backend `FRONTEND_URL` to the frontend's origin. The dashboard uses an HttpOnly cookie; cross-site cookie restrictions can prevent persistence between GitHub Pages and Vercel. For dependable admin login, host the frontend and API under the same custom site or proxy the API through that site.
 
 ## Development
-
 ```bash
 npm --prefix frontend install
 npm --prefix frontend run dev
 npm --prefix frontend run build
 ```
-
-The Discord Gateway bot is hosted as a persistent service separately from the Vercel API.
