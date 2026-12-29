@@ -8,7 +8,7 @@ import {
 } from "@phosphor-icons/react";
 import "./styles.css";
 
-const API = import.meta.env.VITE_API_URL || "https://YOUR-BACKEND.vercel.app";
+const API = import.meta.env.VITE_API_URL || "https://gtaw-image-manager-backend.vercel.app";
 const CLIENT_ID = import.meta.env.VITE_DISCORD_CLIENT_ID || "";
 const GITHUB_URL = "https://github.com/FurqanNadir/GTAW-Image-Manager-Web";
 const installUrl = CLIENT_ID
