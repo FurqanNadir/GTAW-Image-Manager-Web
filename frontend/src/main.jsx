@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { createRoot } from "react-dom/client";
 import {
-  ArrowUpRight, Check, ChevronDown, ChevronRight, Copy, Database, DiscordLogo,
+  ArrowUpRight, Check, CaretDown, CaretRight, Copy, Database, DiscordLogo,
   GithubLogo, HardDrives, Image as ImageIcon, InstagramLogo, LinkSimple,
   LockKey, MagnifyingGlass, List, ShieldCheck, Sparkle, UploadSimple, X,
   ClockCounterClockwise, Trash, Users, ChartLineUp, Cloud
@@ -98,7 +98,7 @@ function App() {
           <p className="hero-lede">A tiny Discord utility for people who just want their screenshots hosted. Post an image in your channel, get clean links in your DMs. That's the whole thing.</p>
           <div className="hero-actions">
             <a className="button button-primary button-large" href={installUrl} target="_blank" rel="noreferrer"><DiscordLogo size={19}/> Add it to Discord <ArrowUpRight size={16}/></a>
-            <a className="button button-outline button-large" href="#workflow">See the flow <ChevronDown size={16}/></a>
+            <a className="button button-outline button-large" href="#workflow">See the flow <CaretDown size={16}/></a>
           </div>
           <div className="hero-footnote"><span><Check size={14}/> No approval queue</span><span><LockKey size={14}/> Results via DM</span><span><ImageIcon size={14}/> PNG · JPG · WEBP · GIF</span></div>
         </div>
@@ -118,8 +118,8 @@ function App() {
       <section id="workflow" className="workflow section-wrap">
         <div className="section-intro"><span className="section-index">01 — THE FLOW</span><h2>Three steps.<br/><em>That's genuinely it.</em></h2><p>No weird dashboards for the people uploading. Keep chatting in Discord and get your links privately when the upload finishes.</p></div>
         <div className="flow-list">
-          <article><span className="flow-number">01</span><div className="flow-icon"><SlidersIcon/></div><div><h3>Pick a channel</h3><p>Run <code>/setup</code> and choose where images should be watched. A server manager can change it whenever they need.</p></div><span className="flow-arrow"><ChevronRight/></span></article>
-          <article><span className="flow-number">02</span><div className="flow-icon"><UploadSimple/></div><div><h3>Post your image</h3><p>Drop PNG, JPEG, WebP or GIF files in the channel. The bot handles the upload automatically — no reactions, approvals or forms.</p></div><span className="flow-arrow"><ChevronRight/></span></article>
+          <article><span className="flow-number">01</span><div className="flow-icon"><SlidersIcon/></div><div><h3>Pick a channel</h3><p>Run <code>/setup</code> and choose where images should be watched. A server manager can change it whenever they need.</p></div><span className="flow-arrow"><CaretRight/></span></article>
+          <article><span className="flow-number">02</span><div className="flow-icon"><UploadSimple/></div><div><h3>Post your image</h3><p>Drop PNG, JPEG, WebP or GIF files in the channel. The bot handles the upload automatically — no reactions, approvals or forms.</p></div><span className="flow-arrow"><CaretRight/></span></article>
           <article><span className="flow-number">03</span><div className="flow-icon"><LinkSimple/></div><div><h3>Check your DMs</h3><p>Direct image links and BBCode arrive in a private message, ready to paste into your GTAW forum post.</p></div><span className="flow-arrow"><Check/></span></article>
         </div>
       </section>
