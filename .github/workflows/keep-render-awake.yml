@@ -2,9 +2,8 @@ name: Keep g.frame Render bot awake
 
 on:
   schedule:
-    # Public repositories can use standard GitHub-hosted runners without
-    # consuming the private-repository monthly Actions minute allowance.
-    - cron: "*/10 * * * *"
+    # Avoid the top-of-hour Actions congestion window.
+    - cron: "7,17,27,37,47,57 * * * *"
   workflow_dispatch:
 
 permissions:
@@ -17,17 +16,49 @@ concurrency:
 jobs:
   ping-render:
     runs-on: ubuntu-latest
-    timeout-minutes: 2
+    timeout-minutes: 5
     steps:
       - name: Wake Render and verify Discord Gateway
         env:
           HEALTH_URL: https://gtaw-image-manager-bot.onrender.com/health
+        shell: bash
         run: |
-          response=$(curl --fail --silent --show-error \
-            --retry 2 \
-            --retry-delay 5 \
-            --max-time 30 \
-            "$HEALTH_URL")
-          echo "$response"
-          echo "$response" | grep -q '"gateway":"connected"'
-          echo "$response" | grep -q '"heartbeat":"fresh"'
+          set -euo pipefail
+
+          # A sleeping Render free service may return an error or an unhealthy
+          # response while it boots. Keep polling until the bot is genuinely ready.
+          response_file="$(mktemp)"
+          trap 'rm -f "$response_file"' EXIT
+
+          for attempt in {1..18}; do
+            status="000"
+            if status="$(curl --silent --show-error \
+              --output "$response_file" \
+              --write-out '%{http_code}' \
+              --connect-timeout 10 \
+              --max-time 25 \
+              "$HEALTH_URL")"; then
+              echo "Health request HTTP $status (attempt $attempt/18)"
+            else
+              echo "Health request failed (attempt $attempt/18)"
+            fi
+
+            if grep -q '"ok":true' "$response_file" \
+              && grep -q '"gateway":"connected"' "$response_file" \
+              && grep -q '"heartbeat":"fresh"' "$response_file"; then
+              cat "$response_file"
+              echo "Render service and Discord Gateway are healthy."
+              exit 0
+            fi
+
+            if [ -s "$response_file" ]; then
+              cat "$response_file"
+            fi
+
+            if [ "$attempt" -lt 18 ]; then
+              sleep 10
+            fi
+          done
+
+          echo "Render did not become healthy within the polling window." >&2
+          exit 1
