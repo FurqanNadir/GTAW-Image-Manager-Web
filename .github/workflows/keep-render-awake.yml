@@ -1,0 +1,33 @@
+name: Keep g.frame Render bot awake
+
+on:
+  schedule:
+    # Public repositories can use standard GitHub-hosted runners without
+    # consuming the private-repository monthly Actions minute allowance.
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: gframe-render-keepalive
+  cancel-in-progress: false
+
+jobs:
+  ping-render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Wake Render and verify Discord Gateway
+        env:
+          HEALTH_URL: https://gtaw-image-manager-bot.onrender.com/health
+        run: |
+          response=$(curl --fail --silent --show-error \
+            --retry 2 \
+            --retry-delay 5 \
+            --max-time 30 \
+            "$HEALTH_URL")
+          echo "$response"
+          echo "$response" | grep -q '"gateway":"connected"'
+          echo "$response" | grep -q '"heartbeat":"fresh"'
