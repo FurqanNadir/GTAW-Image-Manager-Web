@@ -1,0 +1,58 @@
+name: g.frame Render keepalive backup
+
+on:
+  schedule:
+    - cron: "2-59/5 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: gframe-render-keepalive-backup
+  cancel-in-progress: false
+
+jobs:
+  keepalive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Wake Render and verify Discord Gateway
+        env:
+          READY_URL: https://gtaw-image-manager-bot.onrender.com/ready
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo "event=${{ github.event_name }}"
+          echo "started_at=$(date -u +'%Y-%m-%dT%H:%M:%SZ')"
+
+          response_file="$(mktemp)"
+          trap 'rm -f "$response_file"' EXIT
+
+          for attempt in {1..10}; do
+            status="000"
+            if status="$(curl --silent --show-error \
+              --output "$response_file" \
+              --write-out '%{http_code}' \
+              --connect-timeout 8 \
+              --max-time 20 \
+              "$READY_URL")"; then
+              echo "attempt=$attempt http_status=$status"
+            else
+              echo "attempt=$attempt request_failed"
+            fi
+
+            if grep -q '"ok":true' "$response_file" \
+              && grep -q '"gateway":"connected"' "$response_file" \
+              && grep -q '"heartbeat":"fresh"' "$response_file"; then
+              cat "$response_file"
+              echo "SUCCESS: Render and Discord Gateway are ready."
+              exit 0
+            fi
+
+            if [ -s "$response_file" ]; then cat "$response_file"; fi
+            if [ "$attempt" -lt 10 ]; then sleep 8; fi
+          done
+
+          echo "FAILURE: Render did not become ready within the retry window." >&2
+          exit 1
