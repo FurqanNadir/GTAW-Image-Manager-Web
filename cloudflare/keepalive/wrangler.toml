@@ -1,0 +1,10 @@
+name = "gframe-render-keepalive"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+[triggers]
+crons = ["*/5 * * * *"]
+
+[vars]
+RENDER_READY_URL = "https://gtaw-image-manager-bot.onrender.com/ready"
